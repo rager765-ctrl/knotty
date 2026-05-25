@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knotty &amp; Nice | Adjoa's Artistry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "var(--color-tertiary)",
+                        "surface-bright": "var(--color-surface-bright)",
+                        "on-background": "var(--color-on-background)",
+                        "inverse-surface": "var(--color-on-background)",
+                        "surface-container": "var(--color-surface-container)",
+                        "secondary-fixed-dim": "#debcdf",
+                        "on-tertiary": "var(--color-on-tertiary)",
+                        "primary-fixed": "#ffd9dd",
+                        "on-primary": "var(--color-on-primary)",
+                        "on-primary-fixed": "#331017",
+                        "outline": "var(--color-primary)",
+                        "inverse-primary": "var(--color-primary)",
+                        "secondary": "#debcdf",
+                        "inverse-on-surface": "var(--color-surface-container)",
+                        "surface-variant": "var(--color-surface-container)",
+                        "surface-dim": "var(--color-surface-container)",
+                        "primary-container": "#ba828a",
+                        "secondary-container": "#583e5b",
+                        "outline-variant": "var(--color-outline-variant)",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "var(--color-on-surface-variant)",
+                        "tertiary-fixed-dim": "var(--color-tertiary)",
+                        "on-surface": "var(--color-on-surface)",
+                        "surface": "var(--color-surface)",
+                        "primary": "var(--color-primary)",
+                        "surface-tint": "var(--color-primary)",
+                        "surface-container-highest": "var(--color-surface-container)",
+                        "background": "var(--color-background)",
+                        "surface-container-low": "var(--color-surface-container-low)",
+                        "surface-container-lowest": "var(--color-surface-container-lowest)",
+                        "tertiary-container": "#ba7d5e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "var(--color-surface-container-high)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "section-gap": "120px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Montserrat"],
+                        "label-lg": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        :root {
+            --color-background: #f5f2f0;
+            --color-on-background: #2d2022;
+            --color-surface: #fbfaf9;
+            --color-on-surface: #2d2022;
+            --color-on-surface-variant: #5e4d50;
+            --color-surface-container: #eae7e6;
+            --color-surface-container-high: #ffffff;
+            --color-surface-container-low: #f1eded;
+            --color-surface-container-lowest: #e8e3e1;
+            --color-primary: #be7e96;
+            --color-on-primary: #ffffff;
+            --color-tertiary: #c78ca2;
+            --color-on-tertiary: #ffffff;
+            --color-outline-variant: #eae7e6;
+            --color-surface-bright: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --glass-shadow: rgba(45, 32, 34, 0.06);
+        }
+
+        .dark {
+            --color-background: #110d0e;
+            --color-on-background: #eae0e1;
+            --color-surface: #161213;
+            --color-on-surface: #eae0e1;
+            --color-on-surface-variant: #d5c2c3;
+            --color-surface-container: #231e1f;
+            --color-surface-container-high: #2d292a;
+            --color-surface-container-low: #1f1a1b;
+            --color-surface-container-lowest: #110d0e;
+            --color-primary: #f5b6bf;
+            --color-on-primary: #4c242b;
+            --color-tertiary: #f3b190;
+            --color-on-tertiary: #441a08;
+            --color-outline-variant: #514345;
+            --color-surface-bright: #3d3839;
+            --glass-bg: rgba(35, 30, 31, 0.25);
+            --glass-border: rgba(243, 177, 144, 0.25);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 var(--glass-shadow);
+        }
+        .glass-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-bottom: 1.5px solid var(--glass-border);
+            box-shadow: 0 4px 20px 0 var(--glass-shadow);
+        }
+        .gold-line {
+            stroke: var(--color-primary);
+            stroke-width: 1;
+            fill: none;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Mobile Menu Transitions */
+        .drawer-open {
+            transform: translateX(0) !important;
+        }
+        .body-lock {
+            overflow: hidden;
+        }
+        
+        /* Toast notification */
+        .toast-notify {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(190, 126, 150, 0.4);
+            color: #2d2022;
+            padding: 16px 24px;
+            border-radius: 8px;
+            z-index: 100;
+            box-shadow: 0 10px 25px -5px rgba(190, 126, 150, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .toast-notify.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<nav class="dark fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto w-full">
+<a href="#" class="font-headline-md text-[22px] md:text-headline-md font-bold text-on-surface dark:text-on-surface hover:opacity-90 transition-opacity">Knotty &amp; Nice</a>
+<div class="hidden md:flex gap-8">
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#portfolio">Gallery</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button id="theme-toggle" class="text-on-surface hover:text-primary p-2 rounded-full transition-all duration-300 flex items-center justify-center focus:outline-none hover:scale-110 active:scale-90" aria-label="Toggle theme">
+    <span id="theme-toggle-icon" class="material-symbols-outlined text-[24px]">dark_mode</span>
+</button>
+<button id="nav-book-btn" class="hidden sm:block bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg text-label-lg uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300">
+                Book Appointment
+            </button>
+<button id="mobile-menu-btn" class="md:hidden text-on-surface flex items-center justify-center p-2 rounded-lg hover:bg-surface-variant/40 transition-colors focus:outline-none" aria-label="Toggle menu">
+    <span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-background/95 backdrop-blur-xl flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-300 ease-out md:hidden border-l border-outline-variant/30">
+    <div class="flex justify-between items-center w-full">
+        <span class="font-headline-md text-[22px] font-bold text-on-surface">Knotty &amp; Nice</span>
+        <div class="flex items-center gap-2">
+            <button id="mobile-theme-toggle" class="text-on-surface hover:text-primary p-2 rounded-full transition-all duration-300 flex items-center justify-center focus:outline-none hover:scale-110 active:scale-90" aria-label="Toggle theme">
+                <span id="mobile-theme-toggle-icon" class="material-symbols-outlined text-[24px]">dark_mode</span>
+            </button>
+            <button id="mobile-drawer-close" class="text-on-surface p-2 rounded-lg hover:bg-surface-variant/40 transition-colors focus:outline-none" aria-label="Close menu">
+                <span class="material-symbols-outlined text-[28px]">close</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="flex flex-col gap-8 my-auto">
+        <a class="mobile-nav-link font-display-lg text-[28px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#services">Services</a>
+        <a class="mobile-nav-link font-display-lg text-[28px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#portfolio">Gallery</a>
+        <a class="mobile-nav-link font-display-lg text-[28px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">About</a>
+    </div>
+    
+    <div class="flex flex-col gap-6">
+        <button id="mobile-drawer-book-btn" class="w-full bg-primary text-on-primary py-4 rounded-full font-label-lg text-label-lg uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300">
+            Book Appointment
+        </button>
+        <div class="text-center font-body-md text-on-surface-variant text-[14px]">
+            +233-20-279-9473 • KNUST, Kumasi
+        </div>
+    </div>
+</div>
+<main>
+<!-- Hero Section -->
+<section class="dark relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Full width banner background" class="w-full h-full object-cover opacity-100" src="hero_braids_3.png"/>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+<div class="glass-panel p-6 sm:p-10 md:p-16 rounded-xl max-w-2xl animate-fade-in translate-y-0 transition-transform">
+<h1 class="font-display-lg text-[32px] sm:text-[44px] md:text-display-lg text-on-surface leading-tight mb-stack-lg">
+                        Hey, I'm Adjoa. <br/>
+<span class="text-primary italic">Let's Get Your Hair Right!</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                        Based right here in KNUST, Kumasi. I specialize in gorgeous, neat knotless braids, locs, and custom wigs designed to keep you looking stunning on and off campus—without breaking your bank.
+                    </p>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+<button id="hero-book-btn" class="w-full sm:w-auto bg-primary text-on-primary px-10 py-4 rounded-none font-body-md text-body-md uppercase tracking-[0.2em] hover:bg-transparent hover:outline hover:outline-tertiary transition-all">
+                            Book Now
+                        </button>
+<a class="font-label-lg text-label-lg text-tertiary flex items-center gap-2 group py-2" href="#services">
+                            Explore Services
+                            <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Gold Leaf Ornament -->
+<div class="absolute -bottom-10 right-10 opacity-40 pointer-events-none hidden md:block">
+<svg class="gold-line" height="400" viewbox="0 0 200 200" width="400">
+<path d="M10,190 Q50,150 100,170 T190,140" stroke-dasharray="2,2"></path>
+<path d="M40,180 Q80,120 120,150 T180,100"></path>
+<path d="M60,195 Q100,100 150,130"></path>
+</svg>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-16 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="services">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-gutter">
+<div class="w-full md:w-1/2">
+<span class="text-tertiary font-label-lg text-label-lg uppercase tracking-widest block mb-4">Campus Favorites</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Styles You'll Love</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant w-full md:w-1/3 text-left md:text-right mt-4 md:mt-0">
+                    Fresh, neat, and highly durable protective styles to save you styling time during busy lecture weeks. Choose your look, and let's make it happen.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <!-- Service Cards -->
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Box Braids">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">grid_view</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Box Braids</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Sleek, classic parts with light extensions. Perfect for a clean, hassle-free everyday look.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">From 150 GHS</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+    
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Goddess Braids">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">auto_awesome</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Goddess Braids</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Beautiful, flowing boho curls woven into neat braids. Gives you that sweet, effortless regal vibe.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">From 180 GHS</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+    
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Knotless Braids">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">flare</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Knotless</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Zero tension on your scalp, starting directly with your own hair. Absolutely comfortable and painless.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">From 200 GHS</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+    
+    <!-- Second Row -->
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Faux Locs">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">link</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Locs</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Beautiful faux locs and neat retwists. Focused on keeping it textured, lightweight, and long-lasting.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">From 220 GHS</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+    
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Wig Revamping">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">refresh</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Revamping</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Breathe new life into your old, tired wig. We wash, treat, detangle, and style it back to brand new.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">From 80 GHS</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+    
+    <div class="service-card glass-panel p-8 group hover:bg-surface-container-high hover:border-tertiary/40 cursor-pointer transition-all duration-300" data-service="Wig Making">
+        <span class="material-symbols-outlined text-tertiary mb-6" style="font-size: 32px;">brush</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Wig Making</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Custom-tailored wigs handmade to fit you perfectly with a super natural, melted hairline.</p>
+        <div class="border-t border-outline-variant/30 pt-4 flex justify-between items-center">
+            <span class="font-body-md text-body-md text-tertiary font-medium">Consultation</span>
+            <span class="material-symbols-outlined text-primary opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">add_circle</span>
+        </div>
+    </div>
+</div>
+</section>
+<!-- About Section: The Art of the Part -->
+<section class="py-16 md:py-section-gap relative overflow-hidden" id="about">
+<div class="absolute inset-0 bg-surface-container/50 -z-10"></div>
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 relative">
+<div class="aspect-[4/5] overflow-hidden rounded-xl">
+<img alt="Professional hair artistry closeup" class="w-full h-full object-cover" data-alt="A close-up, high-fashion editorial black and white photograph showcasing the intricate, sharp geometric parting of a knotless braid hairstyle. The lighting is dramatic, emphasizing the scalp's clean lines and the rich texture of the hair. The overall aesthetic is one of meticulous luxury and professional hair artistry, set against a dark, moody studio background with subtle gold lighting accents." src="parting_close_up.png"/>
+</div>
+<!-- Overlapping Glass Element -->
+<div class="absolute -bottom-10 -right-10 glass-panel p-8 max-w-xs hidden md:block">
+<p class="font-headline-md text-headline-md italic text-primary">"Partings so neat, they'll stare."</p>
+</div>
+</div>
+<div class="md:col-span-5 md:pl-12">
+<span class="text-tertiary font-label-lg text-label-lg uppercase tracking-widest block mb-4">About the Studio</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">The Art of the Part</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        I started Knotty &amp; Nice because I know how important it is to feel confident on campus. As a student braider, I focus on neat parting lines and making sure there's zero painful tension on your scalp.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 opacity-80">
+                        Located right next to KNUST, my cozy little space is where you can come to relax, watch your favorite show, and leave with hair that turns heads. Healthy hair is my priority, so I always treat your natural hair with maximum care.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-body-md text-body-md">Painless &amp; scalp-friendly techniques</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-body-md text-body-md">High-quality human hair &amp; extensions</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-body-md text-body-md">Cozy, warm, and student-friendly space</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Portfolio Masonry Section -->
+<section class="py-16 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="portfolio">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Artistry in Motion</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">A curation of our recent work. From sharp-lined cornrows to flowing bohemian locs.</p>
+</div>
+<div class="columns-1 md:columns-2 lg:columns-3 gap-gutter">
+<!-- Portfolio Items -->
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Knotless Braid Art" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="A professional high-fidelity studio portrait of a woman with impeccably crafted, floor-length knotless braids. She is posing elegantly in a minimalist space with soft, warm golden backlighting that highlights the intricate details and texture of each braid. The color palette is rich with deep browns, soft mauves, and warm gold highlights, creating a premium and luxurious hair salon brand identity." src="knotless_braids.png"/>
+</div>
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Goddess Locs Art" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="An artistic, editorial photograph featuring a woman with sophisticated goddess locs adorned with gold-colored jewelry and rings. The lighting is dramatic and moody, focusing on the texture and shimmer of the accessories within the dark, rich hair. The overall style is modern African luxury, emphasizing bespoke craftsmanship and high-end hair styling artistry in a dark-mode aesthetic." src="goddess_locs.png"/>
+</div>
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Cornrow Precision" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="Close-up detail of cornrow patterns executed with mathematical precision on a client's scalp. The image is captured with high-resolution macro photography, showing the intricate weaving and parting. The color tone is warm and luxurious, featuring soft mauve shadows and crisp golden-hour lighting. The style is professional, clean, and representative of elite hair braiding craftsmanship." src="cornrows.png"/>
+</div>
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Custom Wig Art" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="A portrait of a woman wearing a custom-styled wig with soft, voluminous curls. The photo is set in a luxurious, dark-frosted glass environment with atmospheric plum-colored light blooms in the background. The aesthetic is inspired by high-fashion magazines, highlighting professional wig-making and styling as a premium art form." src="custom_wig.png"/>
+</div>
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Twist Artistry" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="Intricate twist hairstyle on a woman, photographed against a neutral background. The lighting highlights the glossy finish and uniform tension of every single twist. The overall mood is sophisticated and elegant, reflecting the expert craftsmanship and professional standard of a high-end African hair braiding salon." src="twists.png"/>
+</div>
+<div class="masonry-item relative group overflow-hidden rounded-xl">
+<img alt="Decorative Braiding" class="w-full transition-all duration-500 cursor-pointer hover:scale-[1.02]" data-alt="A high-fashion beauty shot of a woman with a protective style involving gold thread weaving and floral accents in her hair. The composition is asymmetrical and artistic, using depth of field to focus on the intricate hand-crafted details. The style represents the unique botanical-infused luxury of the Knotty and Nice brand." src="decorative_braiding.png"/>
+</div>
+</div>
+</section>
+<!-- Booking Section -->
+<section class="py-section-gap relative" id="booking">
+<div class="px-margin-desktop max-w-container-max mx-auto glass-panel p-12 md:p-24 rounded-2xl overflow-hidden relative">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -z-10"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<h2 class="font-display-lg text-display-lg mb-8">Ready to get <span class="text-tertiary">braided?</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                            Book a slot with me today! Weekend slots fill up pretty fast, so grab yours early to lock in your preferred time.
+                        </p>
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">call</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Call/WhatsApp</p>
+<p class="font-headline-md text-headline-md">+233-20-279-9473</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Where to Find Me</p>
+<p class="font-headline-md text-headline-md">KNUST, Kumasi</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container/80 p-8 md:p-12 border border-outline-variant/30 rounded-xl">
+<form id="booking-form" class="space-y-6">
+<div class="space-y-2">
+<label for="booking-name" class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input id="booking-name" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 transition-colors" type="text" placeholder="Your Name" required/>
+</div>
+<div class="space-y-2">
+<label for="booking-service" class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant">Service Preferred</label>
+<div class="relative">
+<select id="booking-service" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 transition-colors appearance-none cursor-pointer" required>
+<option class="bg-surface-container" value="">Select a Service</option>
+<option class="bg-surface-container" value="Box Braids">Box Braids</option>
+<option class="bg-surface-container" value="Goddess Braids">Goddess Braids</option>
+<option class="bg-surface-container" value="Knotless Braids">Knotless Braids</option>
+<option class="bg-surface-container" value="Faux Locs">Faux Locs</option>
+<option class="bg-surface-container" value="Wig Revamping">Wig Revamping</option>
+<option class="bg-surface-container" value="Wig Making">Wig Making</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-3 pointer-events-none text-outline-variant">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-gutter">
+<div class="space-y-2">
+<label for="booking-date" class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant">Date</label>
+<input id="booking-date" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 transition-colors cursor-pointer" type="date" required/>
+</div>
+<div class="space-y-2">
+<label for="booking-time" class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant">Time</label>
+<input id="booking-time" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 transition-colors cursor-pointer" type="time" required/>
+</div>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary font-label-lg text-label-lg uppercase tracking-[0.2em] py-5 mt-8 hover:bg-[#ebcbd5] hover:text-[#4e3c40] hover:shadow-[0_0_25px_rgba(190,126,150,0.4)] active:scale-[0.98] transition-all duration-300" type="submit">
+                                Let's Book Your Slot!
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-16 md:py-section-gap w-full">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Knotty &amp; Nice</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    © 2026 Knotty &amp; Nice. Adjoa's Artistry. Crafted with love for KNUST students.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg uppercase tracking-widest text-tertiary mb-2">Connect</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Instagram: @ltzz_adzoa</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">TikTok: KnottyNice</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-colors" href="#">Facebook: Adjoa's Artistry</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg uppercase tracking-widest text-tertiary mb-2">Visit</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Location: KNUST, Kumasi</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Contact: +233-530-035-0140</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg uppercase tracking-widest text-tertiary mb-2">Hours</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Mon - Sat: 9AM - 8PM</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Sun: By Appointment Only</p>
+</div>
+</div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast-notification" class="toast-notify">
+    <span class="material-symbols-outlined text-tertiary" id="toast-icon">check_circle</span>
+    <span id="toast-message" class="font-body-md text-body-md text-on-surface">Service added!</span>
+</div>
+
+<!-- Premium Glassmorphic Success Modal -->
+<div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-panel p-8 md:p-12 rounded-2xl max-w-lg w-full transform scale-95 transition-transform duration-300 relative">
+        <button id="modal-close-btn" class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface p-2 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[28px]">close</span>
+        </button>
+        
+        <div class="text-center">
+            <div class="w-16 h-16 bg-tertiary/20 text-tertiary rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1">check_circle</span>
+            </div>
+            
+            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Request Ready!</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6 text-[15px]">
+                Your session request with Adjoa has been compiled. To secure your slot, please confirm via WhatsApp.
+            </p>
+            
+            <div class="bg-surface-container/60 border border-outline-variant/20 rounded-xl p-6 text-left mb-8 space-y-3 font-body-md">
+                <div class="flex justify-between border-b border-outline-variant/10 pb-2">
+                    <span class="text-on-surface-variant">Name:</span>
+                    <span id="modal-summary-name" class="font-semibold text-on-surface">---</span>
+                </div>
+                <div class="flex justify-between border-b border-outline-variant/10 pb-2">
+                    <span class="text-on-surface-variant">Service:</span>
+                    <span id="modal-summary-service" class="font-semibold text-tertiary">---</span>
+                </div>
+                <div class="flex justify-between border-b border-outline-variant/10 pb-2">
+                    <span class="text-on-surface-variant">Date:</span>
+                    <span id="modal-summary-date" class="font-semibold text-on-surface">---</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Time:</span>
+                    <span id="modal-summary-time" class="font-semibold text-on-surface">---</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button id="modal-cancel-btn" class="w-full sm:w-1/3 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 py-4 font-label-lg text-label-lg uppercase tracking-widest transition-all">
+                    Back
+                </button>
+                <button id="modal-confirm-btn" class="w-full sm:w-2/3 bg-tertiary text-on-tertiary hover:bg-[#ebcbd5] hover:text-[#4e3c40] hover:shadow-[0_0_25px_rgba(190,126,150,0.4)] active:scale-[0.98] py-4 font-label-lg text-label-lg uppercase tracking-[0.15em] flex items-center justify-center gap-2 group transition-all duration-300">
+                    <span>Confirm on WhatsApp</span>
+                    <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        // Strict browser enforcement: Force Google Chrome if Samsung Internet browser is used on live hosts
+        if (/SamsungBrowser/i.test(navigator.userAgent) && window.location.protocol.startsWith('http')) {
+            const cleanUrl = window.location.href.replace(/^https?:\/\//, '');
+            window.location.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+        }
+
+        // Simple intersection observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // --- Premium Mobile Drawer Navigation ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+        const mobileDrawerBookBtn = document.getElementById('mobile-drawer-book-btn');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        function openDrawer() {
+            mobileDrawer.classList.add('drawer-open');
+            document.body.classList.add('body-lock');
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove('drawer-open');
+            document.body.classList.remove('body-lock');
+        }
+
+        mobileMenuBtn?.addEventListener('click', openDrawer);
+        mobileDrawerClose?.addEventListener('click', closeDrawer);
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeDrawer();
+                setTimeout(() => {
+                    const target = document.querySelector(link.getAttribute('href'));
+                    target?.scrollIntoView({ behavior: 'smooth' });
+                }, 300); // Wait for drawer closing transition
+            });
+        });
+
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+        const mobileThemeToggleIcon = document.getElementById('mobile-theme-toggle-icon');
+        const htmlElement = document.documentElement;
+
+        function updateThemeIcons(isDark) {
+            const iconText = isDark ? 'light_mode' : 'dark_mode';
+            if (themeToggleIcon) themeToggleIcon.textContent = iconText;
+            if (mobileThemeToggleIcon) mobileThemeToggleIcon.textContent = iconText;
+        }
+
+        function toggleTheme() {
+            const isDark = htmlElement.classList.contains('dark');
+            if (isDark) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcons(false);
+                showToast('Switched to Light Mode', 'light_mode');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcons(true);
+                showToast('Switched to Dark Mode', 'dark_mode');
+            }
+        }
+
+        // Initialize Icons state based on loaded class
+        updateThemeIcons(htmlElement.classList.contains('dark'));
+
+        themeToggleBtn?.addEventListener('click', toggleTheme);
+        mobileThemeToggleBtn?.addEventListener('click', toggleTheme);
+        const toast = document.getElementById('toast-notification');
+        const toastMessage = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+        let toastTimeout;
+
+        function showToast(message, iconName = 'check_circle', duration = 3500) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            
+            toastMessage.textContent = message;
+            toastIcon.textContent = iconName;
+            
+            // Adjust icon color if needed
+            if (iconName === 'warning' || iconName === 'error') {
+                toastIcon.style.color = '#ba1a1a';
+            } else {
+                toastIcon.style.color = '#be7e96'; // Dusty Rose
+            }
+
+            toast.classList.add('show');
+            
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // --- Interactive Service Cards Selection ---
+        const serviceCards = document.querySelectorAll('.service-card');
+        const serviceSelect = document.getElementById('booking-service');
+
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const serviceValue = card.getAttribute('data-service');
+                if (serviceValue && serviceSelect) {
+                    serviceSelect.value = serviceValue;
+                    
+                    // Trigger scroll to booking form
+                    const bookingSection = document.getElementById('booking');
+                    bookingSection?.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Show elegant toast feedback
+                    showToast(`Selected ${serviceValue}! Pick a date & time.`, 'check_circle');
+
+                    // Focus date field after scroll
+                    setTimeout(() => {
+                        document.getElementById('booking-date')?.focus();
+                    }, 800);
+                }
+            });
+        });
+
+        // --- Booking Button Actions ---
+        const actionBookButtons = [
+            document.getElementById('nav-book-btn'),
+            document.getElementById('hero-book-btn'),
+            document.getElementById('mobile-drawer-book-btn')
+        ];
+
+        actionBookButtons.forEach(btn => {
+            btn?.addEventListener('click', () => {
+                closeDrawer();
+                document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    document.getElementById('booking-name')?.focus();
+                }, 800);
+            });
+        });
+
+        // --- Premium Form Validation and Dynamic Controls ---
+        const bookingForm = document.getElementById('booking-form');
+        const bookingDate = document.getElementById('booking-date');
+        const bookingTime = document.getElementById('booking-time');
+        const successModal = document.getElementById('success-modal');
+
+        // Dynamically set date min attribute to today's date (so no past slot booking)
+        const todayStr = new Date().toISOString().split('T')[0];
+        if (bookingDate) {
+            bookingDate.min = todayStr;
+        }
+
+        // Date & Time helper formatters
+        function formatBeautifulDate(dateVal) {
+            const dateObj = new Date(dateVal);
+            return dateObj.toLocaleDateString(undefined, { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatBeautifulTime(timeVal) {
+            const [hours, minutes] = timeVal.split(':');
+            const hrs = parseInt(hours);
+            const ampm = hrs >= 12 ? 'PM' : 'AM';
+            const displayHrs = hrs % 12 || 12;
+            return `${displayHrs}:${minutes} ${ampm}`;
+        }
+
+        // Validate time is within operating hours (9:00 AM - 8:00 PM)
+        function isOperatingHours(timeVal) {
+            const [hours, minutes] = timeVal.split(':').map(Number);
+            const decimalTime = hours + minutes / 60;
+            return decimalTime >= 9 && decimalTime <= 20;
+        }
+
+        // Modal Elements
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+        
+        const summaryName = document.getElementById('modal-summary-name');
+        const summaryService = document.getElementById('modal-summary-service');
+        const summaryDate = document.getElementById('modal-summary-date');
+        const summaryTime = document.getElementById('modal-summary-time');
+
+        let activeBookingData = null;
+
+        function openSuccessModal(bookingData) {
+            activeBookingData = bookingData;
+            
+            summaryName.textContent = bookingData.name;
+            summaryService.textContent = bookingData.service;
+            summaryDate.textContent = formatBeautifulDate(bookingData.date);
+            summaryTime.textContent = formatBeautifulTime(bookingData.time);
+
+            successModal.classList.remove('pointer-events-none', 'opacity-0');
+            successModal.classList.add('opacity-100');
+            successModal.querySelector('.glass-panel').style.transform = 'scale(1)';
+            document.body.classList.add('body-lock');
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.add('pointer-events-none', 'opacity-0');
+            successModal.classList.remove('opacity-100');
+            successModal.querySelector('.glass-panel').style.transform = 'scale(0.95)';
+            document.body.classList.remove('body-lock');
+        }
+
+        modalCloseBtn?.addEventListener('click', closeSuccessModal);
+        modalCancelBtn?.addEventListener('click', closeSuccessModal);
+
+        modalConfirmBtn?.addEventListener('click', () => {
+            if (!activeBookingData) return;
+
+            const { name, service, date, time } = activeBookingData;
+            const beautifulDate = formatBeautifulDate(date);
+            const beautifulTime = formatBeautifulTime(time);
+            
+            // Construct precise, professional booking WhatsApp message
+            const whatsappMsg = `Hello Adjoa, I would like to book a session for *${service}* on *${beautifulDate}* at *${beautifulTime}*. My name is *${name}* under Adjoa's Artistry. Please confirm my slot!`;
+            
+            // Format phone: +233202799473 (removed hyphens)
+            const whatsappUrl = `https://wa.me/233202799473?text=${encodeURIComponent(whatsappMsg)}`;
+            
+            // Open window
+            window.open(whatsappUrl, '_blank');
+            
+            // Persist the booking as confirmed / active
+            localStorage.setItem('knotty_appointment', JSON.stringify(activeBookingData));
+            
+            closeSuccessModal();
+            renderUpcomingAppointment();
+            
+            showToast("Opening WhatsApp to confirm! Session saved locally.", "check_circle");
+        });
+
+        // Booking form submission handler
+        bookingForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('booking-name').value.trim();
+            const service = serviceSelect.value;
+            const date = bookingDate.value;
+            const time = bookingTime.value;
+
+            // Name check
+            if (name.length < 3) {
+                showToast("Please enter your full name (at least 3 characters).", "warning");
+                return;
+            }
+
+            // Operating hours check
+            if (!isOperatingHours(time)) {
+                showToast("Adjoa's studio operates between 9:00 AM and 8:00 PM. Please adjust.", "warning");
+                return;
+            }
+
+            // Sunday reminder check
+            const dateObj = new Date(date);
+            if (dateObj.getDay() === 0) {
+                // Sunday is index 0
+                showToast("Sundays are by appointment only. We will coordinate via WhatsApp!", "info", 5000);
+            }
+
+            const newBooking = { name, service, date, time };
+            openSuccessModal(newBooking);
+        });
+
+        // --- Render & Manage Local App State (Booking Widget) ---
+        const statusContainer = document.getElementById('appointment-status-container');
+
+        function renderUpcomingAppointment() {
+            const savedBookingJson = localStorage.getItem('knotty_appointment');
+            
+            if (!savedBookingJson) {
+                if (statusContainer) statusContainer.innerHTML = '';
+                return;
+            }
+
+            const booking = JSON.parse(savedBookingJson);
+            const beautifulDate = formatBeautifulDate(booking.date);
+            const beautifulTime = formatBeautifulTime(booking.time);
+
+            if (statusContainer) {
+                statusContainer.innerHTML = `
+                    <div class="bg-tertiary/10 border border-tertiary/30 rounded-xl p-6 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in">
+                        <div class="space-y-1">
+                            <span class="text-tertiary font-label-sm text-[11px] uppercase tracking-widest block font-bold">✨ Upcoming Appointment</span>
+                            <h4 class="font-headline-md text-[20px] text-on-surface font-semibold">${booking.service}</h4>
+                            <p class="font-body-md text-[14px] text-on-surface-variant">
+                                Scheduled for <span class="text-on-surface font-semibold">${beautifulDate}</span> at <span class="text-on-surface font-semibold">${beautifulTime}</span>
+                            </p>
+                        </div>
+                        <div class="flex gap-3 w-full sm:w-auto">
+                            <button id="status-whatsapp-btn" class="flex-1 sm:flex-none bg-tertiary text-on-tertiary px-4 py-2 font-label-lg text-[12px] uppercase tracking-wider hover:bg-[#ebcbd5] hover:text-[#4e3c40] hover:shadow-[0_0_20px_rgba(190,126,150,0.3)] active:scale-[0.97] transition-all duration-300">
+                                Chat Adjoa
+                            </button>
+                            <button id="status-cancel-btn" class="flex-1 sm:flex-none border border-outline-variant/30 text-on-surface-variant hover:text-error px-4 py-2 font-label-lg text-[12px] uppercase tracking-wider hover:bg-error-container/20 transition-all">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Bind events to inside elements
+                document.getElementById('status-whatsapp-btn')?.addEventListener('click', () => {
+                    const whatsappMsg = `Hello Adjoa, I am checking in regarding my appointment for *${booking.service}* on *${beautifulDate}* at *${beautifulTime}*. (Client Name: *${booking.name}*)`;
+                    const whatsappUrl = `https://wa.me/233202799473?text=${encodeURIComponent(whatsappMsg)}`;
+                    window.open(whatsappUrl, '_blank');
+                    showToast("Opening WhatsApp chat...", "check_circle");
+                });
+
+                document.getElementById('status-cancel-btn')?.addEventListener('click', () => {
+                    if (confirm("Are you sure you want to cancel this booking?")) {
+                        localStorage.removeItem('knotty_appointment');
+                        renderUpcomingAppointment();
+                        bookingForm?.reset();
+                        showToast("Your upcoming appointment has been cleared.", "check_circle");
+                    }
+                });
+            }
+        }
+
+        // Initialize upcoming booking state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderUpcomingAppointment();
+        });
+    </script>
+</body></html>
